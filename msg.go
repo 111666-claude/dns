@@ -843,6 +843,9 @@ func (dns *Msg) unpack(dh Header, msg []byte, off int) (err error) {
 		var q Question
 		q, off, err = unpackQuestion(msg, off)
 		if err != nil {
+			// A malformed message must fail fast and must not carry
+			// partially unpacked data.
+			dns.Question = nil
 			return err
 		}
 		if off1 == off { // Offset does not increase anymore, dh.Qdcount is a lie!
