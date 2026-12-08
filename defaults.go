@@ -85,7 +85,7 @@ func (dns *Msg) SetIxfr(z string, serial uint32, ns, mbox string) *Msg {
 	dns.Question = make([]Question, 1)
 	dns.Ns = make([]RR, 1)
 	s := new(SOA)
-	s.Hdr = RR_Header{z, TypeSOA, ClassINET, defaultTtl, 0}
+	s.Hdr = RR_Header{Name: z, Rrtype: TypeSOA, Class: ClassINET, Ttl: defaultTtl, Rdlength: 0}
 	s.Serial = serial
 	s.Ns = ns
 	s.Mbox = mbox
@@ -107,7 +107,7 @@ func (dns *Msg) SetAxfr(z string) *Msg {
 // additional section. The TSIG is calculated when the message is being send.
 func (dns *Msg) SetTsig(z, algo string, fudge uint16, timesigned int64) *Msg {
 	t := new(TSIG)
-	t.Hdr = RR_Header{z, TypeTSIG, ClassANY, 0, 0}
+	t.Hdr = RR_Header{Name: z, Rrtype: TypeTSIG, Class: ClassANY, Ttl: 0, Rdlength: 0}
 	t.Algorithm = algo
 	t.Fudge = fudge
 	t.TimeSigned = uint64(timesigned)

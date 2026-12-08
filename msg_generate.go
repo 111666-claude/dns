@@ -253,7 +253,7 @@ return off, err
 				case `dns:"pairs"`:
 					o("rr.%s, off, err = unpackDataSVCB(msg, off)\n")
 				case `dns:"domain-name"`:
-					o("rr.%s, off, err = unpackDataDomainNames(msg, off, rdStart + int(rr.Hdr.Rdlength))\n")
+					o("rr.%s, off, err = rr.Hdr.unpackDataDomainNames(msg, off, rdStart + int(rr.Hdr.Rdlength))\n")
 				case `dns:"apl"`:
 					o("rr.%s, off, err = unpackDataApl(msg, off)\n")
 				default:
@@ -267,7 +267,7 @@ return off, err
 			case `dns:"cdomain-name"`:
 				fallthrough
 			case `dns:"domain-name"`:
-				o("rr.%s, off, err = UnpackDomainName(msg, off)\n")
+				o("rr.%s, off, err = rr.Hdr.unpackDomainName(msg, off)\n")
 			case `dns:"a"`:
 				o("rr.%s, off, err = unpackDataA(msg, off)\n")
 			case `dns:"aaaa"`:
@@ -287,7 +287,7 @@ return off, err
 			case `dns:"octet"`:
 				o("rr.%s, off, err = unpackStringOctet(msg, off)\n")
 			case `dns:"ipsechost"`, `dns:"amtrelayhost"`:
-				o("rr.GatewayAddr, rr.%s, off, err = unpackIPSECGateway(msg, off, rr.GatewayType)\n")
+				o("rr.GatewayAddr, rr.%s, off, err = rr.Hdr.unpackIPSECGateway(msg, off, rr.GatewayType)\n")
 			case "":
 				switch st.Field(i).Type().(*types.Basic).Kind() {
 				case types.Uint8:

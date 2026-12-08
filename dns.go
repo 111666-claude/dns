@@ -70,6 +70,12 @@ type RR_Header struct {
 	Class    uint16
 	Ttl      uint32
 	Rdlength uint16 // Length of data after header.
+
+	// strictNames selects the strict compression rules while unpacking the
+	// RDATA of this record. It is set only by the strict decoding entry
+	// points and is never part of the wire or presentation representation;
+	// the zero value keeps the historical lenient behavior.
+	strictNames bool
 }
 
 // Header returns itself. This is here to make RR_Header implements the RR interface.

@@ -13,7 +13,7 @@ import (
 
 func getSoa() *SOA {
 	soa := new(SOA)
-	soa.Hdr = RR_Header{"miek.nl.", TypeSOA, ClassINET, 14400, 0}
+	soa.Hdr = RR_Header{"miek.nl.", TypeSOA, ClassINET, 14400, 0, false}
 	soa.Ns = "open.nlnetlabs.nl."
 	soa.Mbox = "miekg.atoom.net."
 	soa.Serial = 1293945905
@@ -28,7 +28,7 @@ func TestSecure(t *testing.T) {
 	soa := getSoa()
 
 	sig := new(RRSIG)
-	sig.Hdr = RR_Header{"miek.nl.", TypeRRSIG, ClassINET, 14400, 0}
+	sig.Hdr = RR_Header{"miek.nl.", TypeRRSIG, ClassINET, 14400, 0, false}
 	sig.TypeCovered = TypeSOA
 	sig.Algorithm = RSASHA256
 	sig.Labels = 2
@@ -84,7 +84,7 @@ func TestSignature(t *testing.T) {
 func TestSignVerify(t *testing.T) {
 	// The record we want to sign
 	soa := new(SOA)
-	soa.Hdr = RR_Header{"miek.nl.", TypeSOA, ClassINET, 14400, 0}
+	soa.Hdr = RR_Header{"miek.nl.", TypeSOA, ClassINET, 14400, 0, false}
 	soa.Ns = "open.nlnetlabs.nl."
 	soa.Mbox = "miekg.atoom.net."
 	soa.Serial = 1293945905
@@ -94,7 +94,7 @@ func TestSignVerify(t *testing.T) {
 	soa.Minttl = 86400
 
 	soa1 := new(SOA)
-	soa1.Hdr = RR_Header{"*.miek.nl.", TypeSOA, ClassINET, 14400, 0}
+	soa1.Hdr = RR_Header{"*.miek.nl.", TypeSOA, ClassINET, 14400, 0, false}
 	soa1.Ns = "open.nlnetlabs.nl."
 	soa1.Mbox = "miekg.atoom.net."
 	soa1.Serial = 1293945905
@@ -104,7 +104,7 @@ func TestSignVerify(t *testing.T) {
 	soa1.Minttl = 86400
 
 	srv := new(SRV)
-	srv.Hdr = RR_Header{"srv.miek.nl.", TypeSRV, ClassINET, 14400, 0}
+	srv.Hdr = RR_Header{"srv.miek.nl.", TypeSRV, ClassINET, 14400, 0, false}
 	srv.Port = 1000
 	srv.Weight = 800
 	srv.Target = "web1.miek.nl."
@@ -136,7 +136,7 @@ func TestSignVerify(t *testing.T) {
 
 	// Fill in the values of the Sig, before signing
 	sig := new(RRSIG)
-	sig.Hdr = RR_Header{"miek.nl.", TypeRRSIG, ClassINET, 14400, 0}
+	sig.Hdr = RR_Header{"miek.nl.", TypeRRSIG, ClassINET, 14400, 0, false}
 	sig.TypeCovered = soa.Hdr.Rrtype
 	sig.Labels = uint8(CountLabel(soa.Hdr.Name)) // works for all 3
 	sig.OrigTtl = soa.Hdr.Ttl
@@ -197,7 +197,7 @@ func TestShouldNotVerifyInvalidSig(t *testing.T) {
 
 	// Fill in the normal values of the Sig, before signing
 	sig := new(RRSIG)
-	sig.Hdr = RR_Header{"miek.nl.", TypeRRSIG, ClassINET, 14400, 0}
+	sig.Hdr = RR_Header{"miek.nl.", TypeRRSIG, ClassINET, 14400, 0, false}
 	sig.TypeCovered = TypeSOA
 	sig.Labels = uint8(CountLabel(normalSoa.Hdr.Name))
 	sig.OrigTtl = normalSoa.Hdr.Ttl
@@ -274,7 +274,7 @@ func TestShouldNotVerifyInvalidSig(t *testing.T) {
 
 func Test65534(t *testing.T) {
 	t6 := new(RFC3597)
-	t6.Hdr = RR_Header{"miek.nl.", 65534, ClassINET, 14400, 0}
+	t6.Hdr = RR_Header{"miek.nl.", 65534, ClassINET, 14400, 0, false}
 	t6.Rdata = "505D870001"
 	key := new(DNSKEY)
 	key.Hdr.Name = "miek.nl."
@@ -290,7 +290,7 @@ func Test65534(t *testing.T) {
 	}
 
 	sig := new(RRSIG)
-	sig.Hdr = RR_Header{"miek.nl.", TypeRRSIG, ClassINET, 14400, 0}
+	sig.Hdr = RR_Header{"miek.nl.", TypeRRSIG, ClassINET, 14400, 0, false}
 	sig.TypeCovered = t6.Hdr.Rrtype
 	sig.Labels = uint8(CountLabel(t6.Hdr.Name))
 	sig.OrigTtl = t6.Hdr.Ttl
@@ -376,7 +376,7 @@ func TestKeyRSA(t *testing.T) {
 	}
 
 	soa := new(SOA)
-	soa.Hdr = RR_Header{"miek.nl.", TypeSOA, ClassINET, 14400, 0}
+	soa.Hdr = RR_Header{"miek.nl.", TypeSOA, ClassINET, 14400, 0, false}
 	soa.Ns = "open.nlnetlabs.nl."
 	soa.Mbox = "miekg.atoom.net."
 	soa.Serial = 1293945905
@@ -386,7 +386,7 @@ func TestKeyRSA(t *testing.T) {
 	soa.Minttl = 86400
 
 	sig := new(RRSIG)
-	sig.Hdr = RR_Header{"miek.nl.", TypeRRSIG, ClassINET, 14400, 0}
+	sig.Hdr = RR_Header{"miek.nl.", TypeRRSIG, ClassINET, 14400, 0, false}
 	sig.TypeCovered = TypeSOA
 	sig.Algorithm = RSASHA256
 	sig.Labels = 2
@@ -458,7 +458,7 @@ Activate: 20110302104537`
 	}
 
 	soa := new(SOA)
-	soa.Hdr = RR_Header{"miek.nl.", TypeSOA, ClassINET, 14400, 0}
+	soa.Hdr = RR_Header{"miek.nl.", TypeSOA, ClassINET, 14400, 0, false}
 	soa.Ns = "open.nlnetlabs.nl."
 	soa.Mbox = "miekg.atoom.net."
 	soa.Serial = 1293945905
@@ -468,7 +468,7 @@ Activate: 20110302104537`
 	soa.Minttl = 86400
 
 	sig := new(RRSIG)
-	sig.Hdr = RR_Header{"miek.nl.", TypeRRSIG, ClassINET, 14400, 0}
+	sig.Hdr = RR_Header{"miek.nl.", TypeRRSIG, ClassINET, 14400, 0, false}
 	sig.Expiration = 1296534305 // date -u '+%s' -d"2011-02-01 04:25:05"
 	sig.Inception = 1293942305  // date -u '+%s' -d"2011-01-02 04:25:05"
 	sig.KeyTag = k.KeyTag()
@@ -505,7 +505,7 @@ PrivateKey: WURgWHCcYIYUPWgeLmiPY2DJJk02vgrmTfitxgqcL4vwW7BOrbawVmVe0d9V94SR`
 	}
 	a := testRR("www.example.net. 3600 IN A 192.0.2.1")
 	sig := new(RRSIG)
-	sig.Hdr = RR_Header{"example.net.", TypeRRSIG, ClassINET, 14400, 0}
+	sig.Hdr = RR_Header{"example.net.", TypeRRSIG, ClassINET, 14400, 0, false}
 	sig.Expiration, _ = StringToTime("20100909102025")
 	sig.Inception, _ = StringToTime("20100812102025")
 	sig.KeyTag = eckey.(*DNSKEY).KeyTag()
@@ -547,7 +547,7 @@ func TestSignVerifyECDSA2(t *testing.T) {
 
 	// Fill in the values of the Sig, before signing
 	sig := new(RRSIG)
-	sig.Hdr = RR_Header{"miek.nl.", TypeRRSIG, ClassINET, 14400, 0}
+	sig.Hdr = RR_Header{"miek.nl.", TypeRRSIG, ClassINET, 14400, 0, false}
 	sig.TypeCovered = srv.Hdr.Rrtype
 	sig.Labels = uint8(CountLabel(srv.Hdr.Name)) // works for all 3
 	sig.OrigTtl = srv.Hdr.Ttl
@@ -596,7 +596,7 @@ func TestSignVerifyEd25519(t *testing.T) {
 
 	// Fill in the values of the Sig, before signing
 	sig := new(RRSIG)
-	sig.Hdr = RR_Header{"miek.nl.", TypeRRSIG, ClassINET, 14400, 0}
+	sig.Hdr = RR_Header{"miek.nl.", TypeRRSIG, ClassINET, 14400, 0, false}
 	sig.TypeCovered = srv.Hdr.Rrtype
 	sig.Labels = uint8(CountLabel(srv.Hdr.Name)) // works for all 3
 	sig.OrigTtl = srv.Hdr.Ttl
